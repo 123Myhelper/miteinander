@@ -1,12 +1,12 @@
 'use client';
 
-import { ReactNode, useEffect, useState, useCallback } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/context/AuthContext';
 import { useTranslation } from '@/context/LanguageContext';
-import { useSocket } from '@/context/SocketContext';
+import { useSupportAssignedCount } from '@/hooks/useSupportAssignedCount';
 import {
   LayoutDashboard,
   HeartHandshake,
@@ -33,64 +33,12 @@ const navItems = [
 ];
 
 export default function SupportLayout({ children }: SupportLayoutProps) {
-  const { user, logout, isLoading, isAuthenticated, token } = useAuth();
+  const { user, logout, isLoading, isAuthenticated } = useAuth();
   const { t } = useTranslation();
-  const { socket } = useSocket();
   const router = useRouter();
   const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [assignedCount, setAssignedCount] = useState(0);
-
-  const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-
-  const fetchAssignedCount = useCallback(async () => {
-    if (!token) return;
-    try {
-      const res = await fetch(`${API_URL}/support/tickets`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const tickets = data.data?.tickets || [];
-        const count = tickets.filter(
-          (tk: { status: string; assignedToId: number | null }) =>
-            (tk.status === 'open' || tk.status === 'assigned') && (tk.assignedToId === user?.id || tk.status === 'open')
-        ).length;
-        setAssignedCount(count);
-      }
-    } catch (err) {
-      console.error('Failed to fetch assigned count:', err);
-    }
-  }, [token, user?.id, API_URL]);
-
-  useEffect(() => {
-    if (isAuthenticated && user?.role === 'support') {
-      fetchAssignedCount();
-    }
-  }, [isAuthenticated, user?.role, fetchAssignedCount]);
-
-  // Real-time updates for the badge count
-  useEffect(() => {
-    if (!socket) return;
-
-    const refreshCount = () => {
-      fetchAssignedCount();
-    };
-
-    socket.on('support_ticket_new', refreshCount);
-    socket.on('support_ticket_assigned', refreshCount);
-    socket.on('support_ticket_closed', refreshCount);
-    socket.on('support_ticket_claimed', refreshCount);
-    socket.on('support_ticket_update', refreshCount);
-
-    return () => {
-      socket.off('support_ticket_new', refreshCount);
-      socket.off('support_ticket_assigned', refreshCount);
-      socket.off('support_ticket_closed', refreshCount);
-      socket.off('support_ticket_claimed', refreshCount);
-      socket.off('support_ticket_update', refreshCount);
-    };
-  }, [socket, fetchAssignedCount]);
+  const assignedCount = useSupportAssignedCount();
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {

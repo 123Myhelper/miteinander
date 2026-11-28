@@ -51,6 +51,9 @@ const SocketContext = createContext<SocketContextType | undefined>(undefined);
 export function SocketProvider({ children }: { children: ReactNode }) {
   const { token, user, isAuthenticated, handleUnauthorized } = useAuth();
   const socketRef = useRef<Socket | null>(null);
+  // The connected socket as state, so consumers re-render when it changes (a ref read
+  // during render would hand them a stale value).
+  const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [onlineUsers] = useState<Set<string>>(new Set());
@@ -85,18 +88,8 @@ export function SocketProvider({ children }: { children: ReactNode }) {
 
   // Connect socket when authenticated
   useEffect(() => {
-    if (!isAuthenticated || !token || !user) {
-      // Disconnect if not authenticated
-      if (socketRef.current) {
-        socketRef.current.disconnect();
-        socketRef.current = null;
-        setIsConnected(false);
-      }
-      return;
-    }
-
-    // Only create new connection if one doesn't exist
-    if (socketRef.current?.connected) return;
+    // Signed out: the previous run's cleanup (below) has already disconnected and reset state.
+    if (!isAuthenticated || !token || !user) return;
 
     const socket = io(SOCKET_URL, {
       auth: { token },
@@ -109,6 +102,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
 
     socket.on('connect', () => {
       console.log('🔌 Socket connected');
+      setSocket(socket);
       setIsConnected(true);
       fetchUnreadCount();
     });
@@ -153,9 +147,10 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     return () => {
       socket.disconnect();
       socketRef.current = null;
+      setSocket(null);
       setIsConnected(false);
     };
-  }, [isAuthenticated, token, user, fetchUnreadCount]);
+  }, [isAuthenticated, token, user, fetchUnreadCount, handleUnauthorized]);
 
   const sendMessage = useCallback(async (conversationId: number, content: string, messageType: string = 'text'): Promise<MessageData | null> => {
     return new Promise((resolve) => {
@@ -271,7 +266,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
 
   return (
     <SocketContext.Provider value={{
-      socket: socketRef.current,
+      socket,
       isConnected,
       onlineUsers,
       unreadCount,

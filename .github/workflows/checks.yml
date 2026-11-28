@@ -1,0 +1,61 @@
+# Runs on every pull request to main (and every push to main), so a PR shows a pass or fail
+# check before anyone merges it. Merging to main deploys to production within ~2 minutes.
+# Read-only: no secrets, no deploy. Node 24 matches the production server.
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    name: Frontend (lint, typecheck, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Lint (errors fail, warnings are reported)
+        run: npm run lint
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: https://www.myhelper.me/api
+          NEXT_TELEMETRY_DISABLED: 1
+
+  backend:
+    name: Backend (syntax, tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Syntax check
+        run: find server.js src scripts -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Tests
+        run: node --test scripts/
