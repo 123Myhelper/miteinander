@@ -194,4 +194,15 @@ module.exports = (DataTypes) => ({
       allowNull: true,
       field: 'deleted_at',
     },
+    // Set when the companion belongs to an organisation (docs/organisations.md).
+    organisationId: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+      field: 'organisation_id',
+    },
+    organisationPosition: {
+      type: DataTypes.STRING(100),
+      allowNull: true,
+      field: 'organisation_position',
+    },
 });

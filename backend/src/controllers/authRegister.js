@@ -1,11 +1,14 @@
 const { models, generateToken, successResponse, errorResponse, USER_ROLES, getModelByRole, generateVerificationCode, sendVerificationEmail, sendWelcomeEmail, sendPasswordResetEmail, sendNewRegistrationNotification, CareNeed } = require('./authShared');
+const { pickRegistrationFields } = require('../utils/registrationFields');
 
 /**
  * Register a new user
  */
 const register = async (req, res, next) => {
   try {
-    const { email, password, firstName, lastName, role, ...additionalData } = req.body;
+    const { email, password, firstName, lastName, role } = req.body;
+    // Only the profile fields the sign-up form sends; never verification flags, ratings or ids.
+    const additionalData = pickRegistrationFields(role, req.body);
     
     // Validate required fields
     if (!email || !password || !firstName || !lastName || !role) {

@@ -39,8 +39,7 @@ module.exports = (sequelize, DataTypes) => {
 
   // Associations
   CareGiver.associate = (models) => {
-    // Add associations here when needed
-    // Example: CareGiver.hasMany(models.Booking, { foreignKey: 'care_giver_id' });
+    CareGiver.belongsTo(models.Organisation, { foreignKey: 'organisationId', as: 'organisation' });
   };
 
   return CareGiver;
