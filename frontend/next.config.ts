@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { isRegistrationQaPreview } from "./src/lib/qaPreview";
 
 const privateNoIndexRoutes = [
   "/admin/:path*",
@@ -24,6 +25,11 @@ const localizedGuideLanguages = [
 ];
 
 const nextConfig: NextConfig = {
+  env: {
+    // The QA build never falls back to the project's shared registration API.
+    NEXT_PUBLIC_API_URL: "/qa-signup/api",
+    NEXT_PUBLIC_META_PIXEL_ID: isRegistrationQaPreview() ? "1132804596020815" : "",
+  },
   async headers() {
     return [
       ...localizedGuideLanguages.map(({ source, locale }) => ({
