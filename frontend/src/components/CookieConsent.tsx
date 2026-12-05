@@ -7,6 +7,7 @@ import { Cookie, Shield, ChevronDown, ChevronUp } from 'lucide-react';
 import Link from 'next/link';
 
 import {
+  COOKIE_CONSENT_CHANGED,
   COOKIE_CONSENT_KEY,
   MARKETING_CONSENT_VERSION,
   OPEN_COOKIE_SETTINGS,
@@ -14,7 +15,7 @@ import {
   hasRegistrationMarketingConsent,
   readCookieConsent,
 } from '@/lib/cookieConsent';
-import { registrationPixelEnabled } from '@/lib/registrationPixel';
+import { registrationPixelEnabled } from '@/lib/registrationPixelConfig';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
@@ -61,6 +62,7 @@ export default function CookieConsent() {
     } catch {
       // The Pixel also requires a readable opt-in, so unavailable storage fails closed.
     }
+    window.dispatchEvent(new Event(COOKIE_CONSENT_CHANGED));
     setVisible(false);
   };
 

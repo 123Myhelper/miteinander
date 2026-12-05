@@ -1,6 +1,7 @@
 export const COOKIE_CONSENT_KEY = 'myhelper_cookie_consent';
 export const OPEN_COOKIE_SETTINGS = 'myhelper:open-cookie-settings';
-export const MARKETING_CONSENT_VERSION = 1;
+export const COOKIE_CONSENT_CHANGED = 'myhelper:cookie-consent-changed';
+export const MARKETING_CONSENT_VERSION = 2;
 
 export interface CookieConsentChoice {
   necessary: true;

@@ -8,7 +8,7 @@ import { useTranslation } from "@/context/LanguageContext";
 import { localizedPath } from "@/lib/i18n/authority-pages";
 import { socialLinks } from "@/config/social";
 import { OPEN_COOKIE_SETTINGS } from "@/lib/cookieConsent";
-import { registrationPixelEnabled } from "@/lib/registrationPixel";
+import { registrationPixelEnabled } from "@/lib/registrationPixelConfig";
 
 export default function Footer() {
   const { locale, t } = useTranslation();
