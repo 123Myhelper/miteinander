@@ -6,14 +6,15 @@ import { useTranslation } from '@/context/LanguageContext';
 import { Cookie, Shield, ChevronDown, ChevronUp } from 'lucide-react';
 import Link from 'next/link';
 
-const CONSENT_KEY = 'myhelper_cookie_consent';
-
-interface ConsentState {
-  necessary: boolean; // always true
-  analytics: boolean;
-  marketing: boolean;
-  timestamp: string;
-}
+import {
+  COOKIE_CONSENT_KEY,
+  MARKETING_CONSENT_VERSION,
+  OPEN_COOKIE_SETTINGS,
+  type CookieConsentChoice,
+  hasRegistrationMarketingConsent,
+  readCookieConsent,
+} from '@/lib/cookieConsent';
+import { registrationPixelEnabled } from '@/lib/registrationPixel';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
@@ -23,16 +24,43 @@ export default function CookieConsent() {
   const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(CONSENT_KEY);
-    if (!stored) {
-      // Small delay so the page loads first
-      const timer = setTimeout(() => setVisible(true), 800);
-      return () => clearTimeout(timer);
+    const stored = readCookieConsent();
+    const requiresFreshChoice = registrationPixelEnabled &&
+      stored?.marketing === true && !hasRegistrationMarketingConsent(stored);
+    const timer = !stored || requiresFreshChoice
+      ? window.setTimeout(() => {
+          setAnalytics(stored?.analytics ?? false);
+          setVisible(true);
+        }, 800)
+      : undefined;
+
+    function reopenSettings() {
+      window.clearTimeout(timer);
+      const choice = readCookieConsent();
+      setAnalytics(choice?.analytics ?? false);
+      setMarketing(registrationPixelEnabled
+        ? hasRegistrationMarketingConsent(choice)
+        : choice?.marketing ?? false);
+      setShowDetails(true);
+      setVisible(true);
     }
+
+    window.addEventListener(OPEN_COOKIE_SETTINGS, reopenSettings);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(OPEN_COOKIE_SETTINGS, reopenSettings);
+    };
   }, []);
 
-  const saveConsent = (consent: ConsentState) => {
-    localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
+  const saveConsent = (consent: CookieConsentChoice) => {
+    try {
+      localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({
+        ...consent,
+        marketingVersion: registrationPixelEnabled ? MARKETING_CONSENT_VERSION : undefined,
+      }));
+    } catch {
+      // The Pixel also requires a readable opt-in, so unavailable storage fails closed.
+    }
     setVisible(false);
   };
 
@@ -98,6 +126,11 @@ export default function CookieConsent() {
               <p className="text-sm text-gray-600 leading-relaxed">
                 {t('cookie.description')}
               </p>
+              {registrationPixelEnabled && !showDetails && (
+                <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                  {t('cookie.registrationPixelNotice')}
+                </p>
+              )}
               <p className="text-xs text-gray-400 mt-2">
                 {t('cookie.legalBasis')}{' '}
                 <Link href="/datenschutz" className="text-amber-600 hover:underline">
@@ -148,6 +181,10 @@ export default function CookieConsent() {
                         </div>
                         <div className="ml-4">
                           <button
+                            type="button"
+                            role="switch"
+                            aria-label={t('cookie.analytics')}
+                            aria-checked={analytics}
                             onClick={() => setAnalytics(!analytics)}
                             className={`w-10 h-6 rounded-full relative transition-colors cursor-pointer ${
                               analytics ? 'bg-amber-500' : 'bg-gray-300'
@@ -166,10 +203,14 @@ export default function CookieConsent() {
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex-1">
                           <p className="text-sm font-medium text-gray-900">{t('cookie.marketing')}</p>
-                          <p className="text-xs text-gray-500 mt-0.5">{t('cookie.marketingDesc')}</p>
+                          <p className="text-xs text-gray-500 mt-0.5">{t(registrationPixelEnabled ? 'cookie.registrationPixelNotice' : 'cookie.marketingDesc')}</p>
                         </div>
                         <div className="ml-4">
                           <button
+                            type="button"
+                            role="switch"
+                            aria-label={t('cookie.marketing')}
+                            aria-checked={marketing}
                             onClick={() => setMarketing(!marketing)}
                             className={`w-10 h-6 rounded-full relative transition-colors cursor-pointer ${
                               marketing ? 'bg-amber-500' : 'bg-gray-300'

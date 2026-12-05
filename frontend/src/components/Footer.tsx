@@ -7,6 +7,8 @@ import Image from "next/image";
 import { useTranslation } from "@/context/LanguageContext";
 import { localizedPath } from "@/lib/i18n/authority-pages";
 import { socialLinks } from "@/config/social";
+import { OPEN_COOKIE_SETTINGS } from "@/lib/cookieConsent";
+import { registrationPixelEnabled } from "@/lib/registrationPixel";
 
 export default function Footer() {
   const { locale, t } = useTranslation();
@@ -118,6 +120,17 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              {registrationPixelEnabled && (
+                <li>
+                  <button
+                    type="button"
+                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+                  >
+                    {t("cookie.title")}
+                  </button>
+                </li>
+              )}
             </ul>
           </motion.div>
 

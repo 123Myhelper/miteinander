@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { API_URL } from '@/lib/api';
+import { trackCompletedRegistration } from '@/lib/registrationPixel';
 import { 
   RegisterHeader, 
   RoleSelector, 
@@ -54,7 +55,7 @@ export default function RegisterPage() {
   const [selectedRole, setSelectedRole] = useState<'care_giver' | 'care_recipient' | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [registrationComplete, setRegistrationComplete] = useState(false);
+  const registrationInProgress = useRef(false);
   const [formData, setFormData] = useState<FormData>({
     email: '',
     password: '',
@@ -146,8 +147,9 @@ export default function RegisterPage() {
   };
 
   const handleSubmit = async () => {
-    if (!selectedRole) return;
-    
+    if (!selectedRole || registrationInProgress.current) return;
+
+    registrationInProgress.current = true;
     setIsSubmitting(true);
     setSubmitError(null);
     
@@ -207,12 +209,13 @@ export default function RegisterPage() {
         throw new Error(t('register.registrationFailed'));
       }
       
+      trackCompletedRegistration();
       // Registration successful - redirect to email verification
       router.push(`/verify-email?email=${encodeURIComponent(formData.email)}`);
       
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : t('register.registrationFailed'));
-    } finally {
+      registrationInProgress.current = false;
       setIsSubmitting(false);
     }
   };

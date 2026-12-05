@@ -2,6 +2,14 @@
 
 import { useTranslation } from "@/context/LanguageContext";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
+import { OPEN_COOKIE_SETTINGS } from "@/lib/cookieConsent";
+import { registrationPixelEnabled } from "@/lib/registrationPixel";
+
+const pixelPrivacyText = {
+  thirdPartyServices: 'privacy.thirdPartyServicesWithPixelText',
+  metaPixel: 'privacy.activeMetaPixelText',
+  internationalTransfers: 'privacy.internationalTransfersWithPixelText',
+} as const;
 
 export default function Datenschutz() {
   const { t } = useTranslation();
@@ -64,19 +72,42 @@ export default function Datenschutz() {
           {t('imprint.email')}: info@myhelper.me
         </p>
 
-        {sections.map((section) => (
-          <section key={section}>
-            <h2 className="text-2xl font-serif text-primary mt-8 mb-4">
-              {t(`privacy.${section}`)}
-            </h2>
-            <p>
-              {t(`privacy.${section}Text`)}
-            </p>
-          </section>
-        ))}
+        {sections.map((section) => {
+          const pixelText = registrationPixelEnabled && section in pixelPrivacyText
+            ? pixelPrivacyText[section as keyof typeof pixelPrivacyText]
+            : null;
+
+          return (
+            <section key={section}>
+              <h2 className="text-2xl font-serif text-primary mt-8 mb-4">
+                {t(`privacy.${section}`)}
+              </h2>
+              <p>
+                {t(pixelText ?? `privacy.${section}Text`)}
+              </p>
+              {section === 'metaPixel' && registrationPixelEnabled && (
+                <div className="mt-3 space-y-2 text-primary">
+                  <a className="block underline" href="https://www.facebook.com/privacy/policy/">
+                    {t('privacy.metaPrivacyLink')}
+                  </a>
+                  <a className="block underline" href="https://www.facebook.com/legal/controller_addendum">
+                    {t('privacy.metaControllerLink')}
+                  </a>
+                  <button
+                  type="button"
+                  className="underline"
+                  onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
+                >
+                    {t('cookie.title')}
+                  </button>
+                </div>
+              )}
+            </section>
+          );
+        })}
 
         <p>
-          {t('privacy.lastUpdated')}
+          {t(registrationPixelEnabled ? 'privacy.pixelLastUpdated' : 'privacy.lastUpdated')}
         </p>
       </div>
     </LegalPageLayout>
