@@ -3,7 +3,7 @@
 import { useTranslation } from "@/context/LanguageContext";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import { OPEN_COOKIE_SETTINGS } from "@/lib/cookieConsent";
-import { registrationPixelEnabled } from "@/lib/registrationPixelConfig";
+import { registrationConversionsApiEnabled, registrationMarketingEnabled } from "@/lib/registrationPixelConfig";
 
 const pixelPrivacyText = {
   thirdPartyServices: 'privacy.thirdPartyServicesWithPixelText',
@@ -73,7 +73,7 @@ export default function Datenschutz() {
         </p>
 
         {sections.map((section) => {
-          const pixelText = registrationPixelEnabled && section in pixelPrivacyText
+          const pixelText = registrationMarketingEnabled && section in pixelPrivacyText
             ? pixelPrivacyText[section as keyof typeof pixelPrivacyText]
             : null;
 
@@ -83,9 +83,14 @@ export default function Datenschutz() {
                 {t(`privacy.${section}`)}
               </h2>
               <p>
-                {t(pixelText ?? `privacy.${section}Text`)}
+                {t(section === 'metaPixel' && registrationConversionsApiEnabled
+                  ? 'privacy.activeMetaConversionsApiText'
+                  : pixelText ?? `privacy.${section}Text`)}
               </p>
-              {section === 'metaPixel' && registrationPixelEnabled && (
+              {section === 'cookiesAndStorage' && registrationConversionsApiEnabled && (
+                <p className="mt-3">{t('privacy.metaAttributionCookiesText')}</p>
+              )}
+              {section === 'metaPixel' && registrationMarketingEnabled && (
                 <div className="mt-3 space-y-2 text-primary">
                   <a className="block underline" href="https://www.facebook.com/privacy/policy/">
                     {t('privacy.metaPrivacyLink')}
@@ -107,7 +112,9 @@ export default function Datenschutz() {
         })}
 
         <p>
-          {t(registrationPixelEnabled ? 'privacy.pixelLastUpdated' : 'privacy.lastUpdated')}
+          {t(registrationConversionsApiEnabled
+            ? 'privacy.conversionsApiLastUpdated'
+            : registrationMarketingEnabled ? 'privacy.pixelLastUpdated' : 'privacy.lastUpdated')}
         </p>
       </div>
     </LegalPageLayout>

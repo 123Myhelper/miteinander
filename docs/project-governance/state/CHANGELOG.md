@@ -4,6 +4,10 @@
 
 ---
 
+## [2026-12-06] — Meta registration Conversions API proposed
+
+- Added a server event for successful registrations with versioned marketing consent and a shared event ID. Server-side measurement defaults to off. See the [Meta registration measurement decision](../governance/meta-conversions-api.md).
+
 ## [2026-08-28] — Phase 2B-0 German SEO authority foundation released to Production (commit `b3f24d4`)
 
 ### Released
