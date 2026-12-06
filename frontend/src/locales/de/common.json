@@ -403,6 +403,9 @@
     "automatedDecisionMakingText": "MyHelper.me trifft derzeit keine ausschließlich auf automatisierter Verarbeitung beruhenden Entscheidungen, die gegenüber Nutzerinnen oder Nutzern rechtliche Wirkung entfalten oder sie ähnlich erheblich beeinträchtigen. Nach Einwilligung eingesetzte Analyse- und Marketingdienste können pseudonyme Nutzungsprofile bilden; diese dienen Reichweitenmessung, Optimierung oder Kampagnensteuerung, nicht einer automatisierten Entscheidung über den Zugang zu MyHelper.me-Leistungen.",
     "policyUpdates": "32. Aktualisierung dieser Datenschutzerklärung",
     "policyUpdatesText": "Wir passen diese Datenschutzerklärung an, wenn sich Funktionen, Dienstleister, Rechtslage oder Verarbeitungsvorgänge ändern. Vor Aktivierung der beschriebenen Roadmap-Dienste werden insbesondere Anbieter, Konfiguration, Zwecke, Datenkategorien, Speicherdauer, Widerrufsmöglichkeiten und gegebenenfalls gemeinsame Verantwortlichkeiten überprüft und aktualisiert. Die jeweils aktuelle Fassung ist auf dieser Seite abrufbar.",
+    "activeMetaConversionsApiText": "MyHelper.me misst Werbung mit dem Meta Pixel und der Meta Conversions API von Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland. Nur mit Ihrer Marketing-Einwilligung meldet unser Server bei Hetzner eine erfolgreiche Registrierung an Meta. Dabei können der Zeitpunkt, eine zufällige Ereignis-ID, die Startadresse unserer Website, Ihre IP-Adresse, Browserdaten und vorhandene Meta-Klick- und Browserkennungen übermittelt werden. Wenn Ihr Browser das Pixel lädt, kann er das Ereignis auch von einer separaten technischen Seite senden. Meta kann beide Meldungen anhand der Ereignis-ID zusammenführen. Wir übermitteln keine Formularinhalte oder Adressen der Registrierungs- und E-Mail-Bestätigungsseiten. Sie können Ihre Einwilligung in den Cookie-Einstellungen widerrufen. Rechtsgrundlagen sind § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Hinweise zur Verarbeitung, Speicherdauer und gemeinsamen Verantwortlichkeit finden Sie bei Meta.",
+    "metaAttributionCookiesText": "Nur mit Marketing-Einwilligung speichert MyHelper.me das Cookie _fbc bis zu 90 Tage, wenn ein Meta-Anzeigenklick eine Klickkennung übermittelt. Das Cookie hilft bei der Anzeigenzuordnung und wird beim Widerruf auf diesem Browser gelöscht. Ist ein Meta-Browser-Cookie _fbp vorhanden, kann seine Kennung mit demselben Einverständnis zur Anzeigenmessung verwendet werden.",
+    "conversionsApiLastUpdated": "Stand: 6. Dezember 2026",
     "pixelLastUpdated": "Stand: 5. Dezember 2026",
     "lastUpdated": "Stand: 10. Juli 2026"
   },
@@ -1122,6 +1125,7 @@
     "analyticsDesc": "Helfen uns zu verstehen, wie Besucher mit unserer Website interagieren.",
     "marketing": "Marketing-Cookies",
     "marketingDesc": "Werden verwendet, um Ihnen relevante Werbung anzuzeigen und deren Wirksamkeit zu messen.",
+    "registrationConversionsApiNotice": "Wenn Sie Marketing erlauben, meldet unser Server eine erfolgreiche Registrierung an Meta, um Werbung zu messen. Auch Ihr Browser kann das Ereignis senden. Formularinhalte werden nicht übermittelt. Sie können Ihre Auswahl jederzeit in den Cookie-Einstellungen ändern.",
     "registrationPixelNotice": "Wenn Sie Marketing erlauben, meldet MyHelper.me eine erfolgreiche Registrierung an Meta, um Werbung zu messen. Formularinhalte werden nicht übermittelt. Sie können Ihre Auswahl jederzeit in den Cookie-Einstellungen ändern.",
     "acceptAll": "Alle akzeptieren",
     "acceptSelected": "Auswahl akzeptieren",

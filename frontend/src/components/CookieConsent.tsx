@@ -15,7 +15,8 @@ import {
   hasRegistrationMarketingConsent,
   readCookieConsent,
 } from '@/lib/cookieConsent';
-import { registrationPixelEnabled } from '@/lib/registrationPixelConfig';
+import { updateMetaClickCookie } from '@/lib/metaClickIds';
+import { registrationConversionsApiEnabled, registrationMarketingEnabled } from '@/lib/registrationPixelConfig';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
@@ -23,10 +24,14 @@ export default function CookieConsent() {
   const [showDetails, setShowDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const marketingNotice = registrationConversionsApiEnabled
+    ? 'cookie.registrationConversionsApiNotice'
+    : 'cookie.registrationPixelNotice';
 
   useEffect(() => {
     const stored = readCookieConsent();
-    const requiresFreshChoice = registrationPixelEnabled &&
+    updateMetaClickCookie();
+    const requiresFreshChoice = registrationMarketingEnabled &&
       stored?.marketing === true && !hasRegistrationMarketingConsent(stored);
     const timer = !stored || requiresFreshChoice
       ? window.setTimeout(() => {
@@ -39,7 +44,7 @@ export default function CookieConsent() {
       window.clearTimeout(timer);
       const choice = readCookieConsent();
       setAnalytics(choice?.analytics ?? false);
-      setMarketing(registrationPixelEnabled
+      setMarketing(registrationMarketingEnabled
         ? hasRegistrationMarketingConsent(choice)
         : choice?.marketing ?? false);
       setShowDetails(true);
@@ -57,11 +62,12 @@ export default function CookieConsent() {
     try {
       localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({
         ...consent,
-        marketingVersion: registrationPixelEnabled ? MARKETING_CONSENT_VERSION : undefined,
+        marketingVersion: registrationMarketingEnabled ? MARKETING_CONSENT_VERSION : undefined,
       }));
     } catch {
-      // The Pixel also requires a readable opt-in, so unavailable storage fails closed.
+      // Registration measurement requires a readable opt-in.
     }
+    updateMetaClickCookie();
     window.dispatchEvent(new Event(COOKIE_CONSENT_CHANGED));
     setVisible(false);
   };
@@ -128,9 +134,9 @@ export default function CookieConsent() {
               <p className="text-sm text-gray-600 leading-relaxed">
                 {t('cookie.description')}
               </p>
-              {registrationPixelEnabled && !showDetails && (
+              {registrationMarketingEnabled && !showDetails && (
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                  {t('cookie.registrationPixelNotice')}
+                  {t(marketingNotice)}
                 </p>
               )}
               <p className="text-xs text-gray-400 mt-2">
@@ -205,7 +211,7 @@ export default function CookieConsent() {
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex-1">
                           <p className="text-sm font-medium text-gray-900">{t('cookie.marketing')}</p>
-                          <p className="text-xs text-gray-500 mt-0.5">{t(registrationPixelEnabled ? 'cookie.registrationPixelNotice' : 'cookie.marketingDesc')}</p>
+                          <p className="text-xs text-gray-500 mt-0.5">{t(registrationMarketingEnabled ? marketingNotice : 'cookie.marketingDesc')}</p>
                         </div>
                         <div className="ml-4">
                           <button

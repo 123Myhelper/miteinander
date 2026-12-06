@@ -403,6 +403,9 @@
     "automatedDecisionMakingText": "MyHelper.me currently does not make decisions based solely on automated processing that produce legal effects for users or similarly significantly affect them. Analytics and marketing services used after consent may create pseudonymous usage profiles; these support audience measurement, optimisation or campaign management and are not used to make automated decisions about access to MyHelper.me services.",
     "policyUpdates": "32. Updates to this Privacy Policy",
     "policyUpdatesText": "We update this privacy policy when functions, providers, legal requirements or processing operations change. Before any of the roadmap services described above is activated, the provider, configuration, purposes, data categories, retention, withdrawal options and any joint-controller arrangements will be reviewed and updated. The current version is always available on this page.",
+    "activeMetaConversionsApiText": "MyHelper.me uses the Meta Pixel and Conversions API from Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland, to measure advertising. Only with your marketing consent, our server at Hetzner reports a successful registration to Meta. This can include the time, a random event ID, our website’s base address, your IP address, browser information and any available Meta click and browser identifiers. When your browser loads the Pixel, it can also report the event from a separate technical page. Meta can use the event ID to count the two reports once. We do not send registration form contents or the addresses of the registration and email verification pages. You can withdraw your consent in Cookie Settings. The legal bases are Section 25(1) TDDDG and Article 6(1)(a) GDPR. Meta provides details on processing, retention and joint controllership.",
+    "metaAttributionCookiesText": "Only with marketing consent, MyHelper.me stores the _fbc cookie for up to 90 days when a Meta ad click supplies a click identifier. This cookie helps attribute conversions to ads. We remove it in this browser when you withdraw consent. When a Meta _fbp browser cookie is already present, its identifier may be used for measurement with the same consent.",
+    "conversionsApiLastUpdated": "Last updated: 6 December 2026",
     "pixelLastUpdated": "Last updated: 5 December 2026",
     "lastUpdated": "Last updated: 10 July 2026"
   },
@@ -1122,6 +1125,7 @@
     "analyticsDesc": "Help us understand how visitors interact with our website.",
     "marketing": "Marketing Cookies",
     "marketingDesc": "Used to show you relevant advertisements and measure their effectiveness.",
+    "registrationConversionsApiNotice": "If you allow marketing, our server reports a successful registration to Meta to measure advertising. Your browser can also report the event. We do not send form contents. You can change your choice at any time in Cookie Settings.",
     "registrationPixelNotice": "If you allow marketing, MyHelper.me reports a successful registration to Meta to measure advertising. It does not send form contents. You can change your choice at any time in Cookie Settings.",
     "acceptAll": "Accept All",
     "acceptSelected": "Accept Selected",

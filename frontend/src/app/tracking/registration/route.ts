@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import {
   registrationPixelId,
+  REGISTRATION_EVENT_ID_PATTERN,
   REGISTRATION_PIXEL_READY,
   TRACK_REGISTRATION,
 } from '@/lib/registrationPixelConfig';
@@ -32,11 +33,14 @@ export function GET(request: Request): Response {
       if (window.parent === window || window.location.search || window.location.hash) return;
 
       const parentOrigin = new URL(window.location.href).origin;
+      const eventIdPattern = new RegExp(${JSON.stringify(REGISTRATION_EVENT_ID_PATTERN)}, 'i');
       function onTrack(event) {
         if (
           event.source !== window.parent ||
           event.origin !== parentOrigin ||
-          event.data !== ${JSON.stringify(TRACK_REGISTRATION)}
+          event.data?.type !== ${JSON.stringify(TRACK_REGISTRATION)} ||
+          typeof event.data.eventId !== 'string' ||
+          !eventIdPattern.test(event.data.eventId)
         ) return;
         window.removeEventListener('message', onTrack);
 
@@ -53,7 +57,7 @@ export function GET(request: Request): Response {
 
         fbq('set', 'autoConfig', false, pixelId);
         fbq('init', pixelId);
-        fbq('track', 'CompleteRegistration');
+        fbq('track', 'CompleteRegistration', {}, { eventID: event.data.eventId });
 
         const script = document.createElement('script');
         script.async = true;

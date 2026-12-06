@@ -1,5 +1,6 @@
 const { models, generateToken, successResponse, errorResponse, USER_ROLES, getModelByRole, generateVerificationCode, sendVerificationEmail, sendWelcomeEmail, sendPasswordResetEmail, sendNewRegistrationNotification, CareNeed } = require('./authShared');
 const { pickRegistrationFields } = require('../utils/registrationFields');
+const { sendRegistrationConversion } = require('../utils/metaConversions');
 
 /**
  * Register a new user
@@ -127,12 +128,26 @@ const register = async (req, res, next) => {
       role,
     });
     
-    return successResponse(res, {
+    const response = successResponse(res, {
       user: user.toJSON(),
       token,
       role,
       emailVerificationRequired: true,
     }, 'Registration successful. Please verify your email.', 201);
+
+    const { marketingConsent, metaEventId, metaClickIds } = req.body;
+    void sendRegistrationConversion({
+      consent: marketingConsent,
+      eventId: metaEventId,
+      fbc: metaClickIds?.fbc,
+      fbp: metaClickIds?.fbp,
+      ip: req.ip,
+      userAgent: req.get('user-agent'),
+    }).catch(() => {
+      // Fetch errors can include request details. Keep diagnostics free of credentials and form data.
+      console.warn('Meta registration event delivery failed', metaEventId);
+    });
+    return response;
     
   } catch (error) {
     next(error);

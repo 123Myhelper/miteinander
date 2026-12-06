@@ -14,7 +14,7 @@ function hasConsent(): boolean {
   return hasRegistrationMarketingConsent(readCookieConsent());
 }
 
-export function trackCompletedRegistration(): void {
+export function trackCompletedRegistration(eventId: string): void {
   if (!registrationPixelEnabled || !hasConsent()) return;
 
   // Keep the frame outside React so the verification redirect doesn't cancel it.
@@ -46,9 +46,9 @@ export function trackCompletedRegistration(): void {
       return;
     }
 
-    // Sandboxed documents have an opaque origin. Send only the fixed command
-    // to the specific frame instance, without registration data.
-    frame.contentWindow?.postMessage(TRACK_REGISTRATION, '*');
+    // Sandboxed documents have an opaque origin. Address only this frame and
+    // include just the command and random ID shared with the server.
+    frame.contentWindow?.postMessage({ type: TRACK_REGISTRATION, eventId }, '*');
   }
 
   function cancelOnWithdrawal(): void {
