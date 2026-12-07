@@ -50,6 +50,7 @@ function request(consent = validConsent) {
     body: {
       marketingConsent: consent,
       metaEventId: eventId,
+      metaPixelId: '1234567890',
       metaClickIds: { fbc: 'fb.1.1796550000000.synthetic-click', fbp: 'fb.1.1796550000000.12345' },
       firstName: 'Synthetic',
       lastName: 'Example',
@@ -114,6 +115,28 @@ test('missing, declined, or old consent, invalid event IDs, and failed signups s
   assert.equal(fetchMock.mock.callCount(), 0);
 });
 
+test('browser Pixel ID must match the server Pixel ID, or be null when the browser Pixel is off', async (t) => {
+  const warning = t.mock.method(console, 'warn', () => {});
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 200 }));
+  for (const pixelId of ['9999999999', undefined, '']) {
+    const mismatch = request();
+    if (pixelId === undefined) delete mismatch.body.metaPixelId;
+    else mismatch.body.metaPixelId = pixelId;
+    assert.equal(await register(mismatch, {}, assert.fail), 201);
+    await new Promise(setImmediate);
+  }
+  assert.equal(fetchMock.mock.callCount(), 0);
+  assert.equal(warning.mock.callCount(), 3);
+  assert.deepEqual(warning.mock.calls[0].arguments,
+    ['Meta registration event skipped: browser Pixel ID does not match', eventId]);
+
+  const serverOnly = request();
+  serverOnly.body.metaPixelId = null;
+  assert.equal(await register(serverOnly, {}, assert.fail), 201);
+  await new Promise(setImmediate);
+  assert.equal(fetchMock.mock.callCount(), 1);
+});
+
 test('Meta rejection and timeout leave signup successful', async (t) => {
   const warning = t.mock.method(console, 'warn', () => {});
   const failure = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 500 }));
@@ -128,7 +151,7 @@ test('Meta rejection and timeout leave signup successful', async (t) => {
 
 test('out-of-environment test settings fail closed', async (t) => {
   const fetchMock = t.mock.method(globalThis, 'fetch', () => assert.fail('Unexpected Meta request'));
-  const input = { consent: validConsent, eventId, userAgent: 'QA Chromium' };
+  const input = { browserPixelId: '1234567890', consent: validConsent, eventId, userAgent: 'QA Chromium' };
   process.env.NODE_ENV = 'production';
   try {
     await sendRegistrationConversion(input);

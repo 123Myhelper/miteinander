@@ -135,8 +135,9 @@ const register = async (req, res, next) => {
       emailVerificationRequired: true,
     }, 'Registration successful. Please verify your email.', 201);
 
-    const { marketingConsent, metaEventId, metaClickIds } = req.body;
+    const { marketingConsent, metaEventId, metaClickIds, metaPixelId } = req.body;
     void sendRegistrationConversion({
+      browserPixelId: metaPixelId,
       consent: marketingConsent,
       eventId: metaEventId,
       fbc: metaClickIds?.fbc,

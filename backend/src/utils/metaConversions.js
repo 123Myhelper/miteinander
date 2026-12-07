@@ -16,7 +16,7 @@ function configuredOrigin() {
   }
 }
 
-async function sendRegistrationConversion({ consent, eventId, fbc, fbp, ip, userAgent }) {
+async function sendRegistrationConversion({ browserPixelId, consent, eventId, fbc, fbp, ip, userAgent }) {
   if (!isEnabled('metaConversionsApi') || consent?.granted !== true ||
       consent.version !== MARKETING_CONSENT_VERSION ||
       typeof eventId !== 'string' || !UUID_V4.test(eventId)) return;
@@ -28,6 +28,13 @@ async function sendRegistrationConversion({ consent, eventId, fbc, fbp, ip, user
   if (!pixelId || !/^\d{8,25}$/.test(pixelId) || !token || !origin ||
       typeof userAgent !== 'string' || !userAgent || userAgent.length > 1024 ||
       (process.env.NODE_ENV === 'production' ? Boolean(testCode) : !testCode)) return;
+
+  // Meta deduplicates only within one Pixel ID. The browser reports the ID its
+  // Pixel uses, or null when the browser Pixel is off and no duplicate can exist.
+  if (browserPixelId !== null && browserPixelId !== pixelId) {
+    console.warn('Meta registration event skipped: browser Pixel ID does not match', eventId);
+    return;
+  }
 
   const userData = { client_user_agent: userAgent };
   // Express supplies req.ip. Never read untrusted forwarding headers here.

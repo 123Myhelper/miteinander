@@ -9,7 +9,7 @@ import { API_URL } from '@/lib/api';
 import { trackCompletedRegistration } from '@/lib/registrationPixel';
 import { hasRegistrationMarketingConsent, MARKETING_CONSENT_VERSION, readCookieConsent } from '@/lib/cookieConsent';
 import { readMetaClickIds } from '@/lib/metaClickIds';
-import { registrationConversionsApiEnabled, registrationMarketingEnabled } from '@/lib/registrationPixelConfig';
+import { registrationConversionsApiEnabled, registrationMarketingEnabled, registrationPixelId } from '@/lib/registrationPixelConfig';
 import { 
   RegisterHeader, 
   RoleSelector, 
@@ -198,6 +198,8 @@ export default function RegisterPage() {
         payload.marketingConsent = { granted: true, version: MARKETING_CONSENT_VERSION };
         payload.metaEventId = eventId;
         payload.metaClickIds = readMetaClickIds();
+        // Lets the server skip its report if its Pixel ID differs (Meta would not deduplicate).
+        payload.metaPixelId = registrationPixelId;
       }
 
       const response = await fetch(`${API_URL}/auth/register`, {
