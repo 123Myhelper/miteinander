@@ -7,6 +7,9 @@ import { useTranslation } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
 import { API_URL } from '@/lib/api';
 import { trackCompletedRegistration } from '@/lib/registrationPixel';
+import { hasRegistrationMarketingConsent, MARKETING_CONSENT_VERSION, readCookieConsent } from '@/lib/cookieConsent';
+import { readMetaClickIds } from '@/lib/metaClickIds';
+import { registrationConversionsApiEnabled, registrationMarketingEnabled, registrationPixelId } from '@/lib/registrationPixelConfig';
 import { 
   RegisterHeader, 
   RoleSelector, 
@@ -188,6 +191,17 @@ export default function RegisterPage() {
         payload.occupation = formData.occupation || null;
       }
       
+      const hasMarketingConsent = registrationMarketingEnabled &&
+        hasRegistrationMarketingConsent(readCookieConsent());
+      const eventId = hasMarketingConsent ? globalThis.crypto?.randomUUID?.() : undefined;
+      if (registrationConversionsApiEnabled && eventId) {
+        payload.marketingConsent = { granted: true, version: MARKETING_CONSENT_VERSION };
+        payload.metaEventId = eventId;
+        payload.metaClickIds = readMetaClickIds();
+        // Lets the server skip its report if its Pixel ID differs (Meta would not deduplicate).
+        payload.metaPixelId = registrationPixelId;
+      }
+
       const response = await fetch(`${API_URL}/auth/register`, {
         method: 'POST',
         headers: {
@@ -209,7 +223,7 @@ export default function RegisterPage() {
         throw new Error(t('register.registrationFailed'));
       }
       
-      trackCompletedRegistration();
+      if (eventId) trackCompletedRegistration(eventId);
       // Registration successful - redirect to email verification
       router.push(`/verify-email?email=${encodeURIComponent(formData.email)}`);
       

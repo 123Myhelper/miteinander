@@ -16,6 +16,10 @@
 
 ---
 
+## Meta measurement approval — 2026-12-06
+
+- Meta registration measurement approval was reported by the project owner on 2026-12-06. The implementation uses the marketing opt-in and excludes hashed email. Production activation requires the normal release approval.
+
 ## Current release decision snapshot — 2026-07-12
 
 - Homepage headline change: **COMMITTED, PUSHED, PREVIEW DEPLOYED** as `4353eec5a2bdcc98805954febbfb4e3c8120c55b`.

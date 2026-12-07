@@ -1,7 +1,10 @@
+import { registrationConversionsApiEnabled } from './registrationPixelConfig';
+
 export const COOKIE_CONSENT_KEY = 'myhelper_cookie_consent';
 export const OPEN_COOKIE_SETTINGS = 'myhelper:open-cookie-settings';
 export const COOKIE_CONSENT_CHANGED = 'myhelper:cookie-consent-changed';
-export const MARKETING_CONSENT_VERSION = 2;
+// Version 3 covers server-to-server sharing. Existing Pixel-only choices are version 2.
+export const MARKETING_CONSENT_VERSION = registrationConversionsApiEnabled ? 3 : 2;
 
 export interface CookieConsentChoice {
   necessary: true;

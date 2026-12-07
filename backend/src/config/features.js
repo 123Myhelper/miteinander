@@ -8,6 +8,8 @@
 const FEATURES = Object.freeze({
   // Third account type (docs/organisations.md). Planned December 2026.
   organisationSignup: false,
+  // Keep off until the frontend notice and a Meta Test Events run are verified.
+  metaConversionsApi: process.env.META_CAPI_ENABLED === 'true',
 });
 
 const isEnabled = (name) => FEATURES[name] === true;
