@@ -3,7 +3,7 @@
 import { useTranslation } from "@/context/LanguageContext";
 import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import { OPEN_COOKIE_SETTINGS } from "@/lib/cookieConsent";
-import { registrationPixelEnabled } from "@/lib/registrationPixel";
+import { registrationPixelEnabled } from "@/lib/registrationPixelConfig";
 
 const pixelPrivacyText = {
   thirdPartyServices: 'privacy.thirdPartyServicesWithPixelText',
