@@ -1164,5 +1164,34 @@
     "success": "Vielen Dank für Ihr Feedback!",
     "error": "Feedback konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
     "emptyError": "Bitte geben Sie eine Nachricht ein."
+  },
+  "landing": {
+    "title": "Alltagshilfe finden oder anbieten",
+    "intro": "Unterstützung beim Einkaufen, bei Spaziergängen oder bei Terminen. Finden Sie Hilfe für sich oder Ihre Angehörigen oder bieten Sie Ihre Hilfe an.",
+    "register": "Jetzt kostenlos registrieren",
+    "seek": "Ich suche Alltagshilfe",
+    "offer": "Ich biete Alltagshilfe an",
+    "login": "Anmelden",
+    "video": "MyHelper.me in 15 Sekunden",
+    "how": "So funktioniert’s",
+    "steps": {
+      "profile": {
+        "title": "Profil erstellen",
+        "description": "Legen Sie kostenlos ein Konto an und bestätigen Sie Ihre E-Mail-Adresse."
+      },
+      "find": {
+        "title": "Menschen in Ihrer Nähe finden",
+        "description": "Sehen Sie, wer Alltagshilfe anbietet oder Unterstützung sucht."
+      },
+      "contact": {
+        "title": "Direkt Kontakt aufnehmen",
+        "description": "Schreiben Sie sich und besprechen Sie, welche Hilfe gebraucht wird und wann sie passt."
+      }
+    },
+    "note": "MyHelper.me vermittelt Kontakte zur Unterstützung im Alltag.",
+    "faq": "Häufige Fragen",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB"
   }
 }

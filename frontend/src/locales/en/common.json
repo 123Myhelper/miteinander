@@ -1164,5 +1164,34 @@
     "success": "Thank you for your feedback!",
     "error": "Failed to send feedback. Please try again.",
     "emptyError": "Please enter a message."
+  },
+  "landing": {
+    "title": "Find or offer everyday help",
+    "intro": "Help with shopping, walks or getting to appointments. Find support for yourself or a loved one, or offer to help.",
+    "register": "Register for free",
+    "seek": "I’m looking for help",
+    "offer": "I want to offer help",
+    "login": "Sign in",
+    "video": "MyHelper.me in 15 seconds",
+    "how": "How it works",
+    "steps": {
+      "profile": {
+        "title": "Create a profile",
+        "description": "Create a free account and confirm your email address."
+      },
+      "find": {
+        "title": "Find people nearby",
+        "description": "See who offers everyday help or is looking for support."
+      },
+      "contact": {
+        "title": "Get in touch directly",
+        "description": "Message each other to discuss what help is needed and when."
+      }
+    },
+    "note": "MyHelper.me connects people who seek and offer everyday support.",
+    "faq": "Frequently asked questions",
+    "imprint": "Legal notice",
+    "privacy": "Privacy",
+    "terms": "Terms"
   }
 }

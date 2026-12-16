@@ -1164,5 +1164,34 @@
     "success": "Merci pour votre avis !",
     "error": "Échec de l'envoi. Veuillez réessayer.",
     "emptyError": "Veuillez entrer un message."
+  },
+  "landing": {
+    "title": "Trouvez ou proposez de l’aide au quotidien",
+    "intro": "Un coup de main pour les courses, les promenades ou les rendez-vous. Trouvez de l’aide pour vous ou un proche, ou proposez votre aide.",
+    "register": "Inscrivez-vous gratuitement",
+    "seek": "Je cherche de l’aide",
+    "offer": "Je propose mon aide",
+    "login": "Connexion",
+    "video": "MyHelper.me en 15 secondes",
+    "how": "Comment ça marche",
+    "steps": {
+      "profile": {
+        "title": "Créez un profil",
+        "description": "Créez un compte gratuit et confirmez votre adresse e-mail."
+      },
+      "find": {
+        "title": "Trouvez des personnes près de chez vous",
+        "description": "Découvrez qui propose de l’aide au quotidien ou cherche du soutien."
+      },
+      "contact": {
+        "title": "Contactez-les directement",
+        "description": "Échangez des messages pour préciser l’aide souhaitée et convenir d’un moment."
+      }
+    },
+    "note": "MyHelper.me met en relation les personnes qui cherchent et celles qui proposent de l’aide au quotidien.",
+    "faq": "Questions fréquentes",
+    "imprint": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions générales"
   }
 }
