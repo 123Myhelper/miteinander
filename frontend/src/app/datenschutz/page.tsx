@@ -11,6 +11,8 @@ const pixelPrivacyText = {
   internationalTransfers: 'privacy.internationalTransfersWithPixelText',
 } as const;
 
+const googleSignInEnabled = process.env.NEXT_PUBLIC_GOOGLE_SIGN_IN_ENABLED === "true";
+
 export default function Datenschutz() {
   const { t } = useTranslation();
 
@@ -77,14 +79,35 @@ export default function Datenschutz() {
             ? pixelPrivacyText[section as keyof typeof pixelPrivacyText]
             : null;
 
+          const sectionText = googleSignInEnabled && section === 'cookiesAndStorage'
+            ? 'privacy.googleCookiesAndStorageText'
+            : pixelText ?? `privacy.${section}Text`;
+
           return (
             <section key={section}>
               <h2 className="text-2xl font-serif text-primary mt-8 mb-4">
                 {t(`privacy.${section}`)}
               </h2>
               <p>
-                {t(pixelText ?? `privacy.${section}Text`)}
+                {t(sectionText)}
               </p>
+              {section === 'authentication' && googleSignInEnabled && (
+                <div className="mt-3 space-y-3">
+                  <h3 className="font-semibold">{t('privacy.googleSignIn')}</h3>
+                  <p>{t('privacy.googleSignInText')}</p>
+                  <a className="inline-block text-primary underline" href="https://policies.google.com/privacy">
+                    {t('privacy.googlePrivacyLink')}
+                  </a>
+                </div>
+              )}
+              {section === 'internationalTransfers' && googleSignInEnabled && (
+                <div className="mt-3 space-y-3">
+                  <p>{t('privacy.googleTransfersText')}</p>
+                  <a className="inline-block text-primary underline" href="https://policies.google.com/privacy/frameworks">
+                    {t('privacy.googleTransfersLink')}
+                  </a>
+                </div>
+              )}
               {section === 'metaPixel' && registrationPixelEnabled && (
                 <div className="mt-3 space-y-2 text-primary">
                   <a className="block underline" href="https://www.facebook.com/privacy/policy/">

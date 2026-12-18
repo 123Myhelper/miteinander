@@ -17,29 +17,28 @@ const getOrCreateConversation = async (req, res) => {
       return errorResponse(res, 'otherUserId is required', 400);
     }
 
-    let careGiverId, careRecipientId;
+    let careGiverId, careRecipientId, target;
 
     if (role === 'care_giver') {
       careGiverId = userId;
       careRecipientId = otherUserId;
       // Verify the recipient exists
-      const recipient = await models.CareRecipient.findByPk(otherUserId);
-      if (!recipient) return errorResponse(res, 'User not found', 404);
+      target = await models.CareRecipient.findByPk(otherUserId, { attributes: ['discoverable'] });
     } else if (role === 'care_recipient') {
       careRecipientId = userId;
       careGiverId = otherUserId;
       // Verify the caregiver exists
-      const caregiver = await models.CareGiver.findByPk(otherUserId);
-      if (!caregiver) return errorResponse(res, 'User not found', 404);
+      target = await models.CareGiver.findByPk(otherUserId, { attributes: ['discoverable'] });
     } else {
       return errorResponse(res, 'Invalid role for messaging', 403);
     }
 
-    // Find or create
-    let [conversation, created] = await models.Conversation.findOrCreate({
-      where: { careGiverId, careRecipientId },
-      defaults: { careGiverId, careRecipientId },
-    });
+    if (!target) return errorResponse(res, 'User not found', 404);
+    const where = { careGiverId, careRecipientId };
+    let [conversation, created] = target.discoverable
+      ? await models.Conversation.findOrCreate({ where, defaults: where })
+      : [await models.Conversation.findOne({ where }), false];
+    if (!conversation) return errorResponse(res, 'User not found', 404);
 
     // Reload with associations
     conversation = await models.Conversation.findByPk(conversation.id, {

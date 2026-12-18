@@ -45,6 +45,7 @@ export default function AGB() {
         <p>
           {t('terms.registrationText')}
         </p>
+        <p>{t('terms.accountNoticesText')}</p>
 
         <h2 className="text-2xl font-serif text-primary mt-8 mb-4">
           {t('terms.subscription')}

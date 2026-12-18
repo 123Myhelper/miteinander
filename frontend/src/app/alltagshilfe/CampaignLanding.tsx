@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, HandHeart, Heart, MessageCircle, Search, UserRound } from "lucide-react";
+import GoogleSignInLink, { googleSignInEnabled } from "@/components/GoogleSignInLink";
 import { useTranslation } from "@/context/LanguageContext";
 
 const registrationOptions = [
@@ -57,6 +58,12 @@ export default function CampaignLanding() {
 
               <div className="mt-6 max-w-xl sm:mt-8" aria-labelledby="landing-register">
                 <h2 id="landing-register" className="text-sm font-bold sm:text-base">{t("landing.register")}</h2>
+                {googleSignInEnabled && (
+                  <div className="mt-3">
+                    <GoogleSignInLink />
+                    <p className="mt-3 text-sm">{t("google.emailAlternative")}</p>
+                  </div>
+                )}
                 <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
                   {registrationOptions.map(({ key, href, icon: Icon }) => (
                     <Link

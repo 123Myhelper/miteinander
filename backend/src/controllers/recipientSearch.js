@@ -20,7 +20,8 @@ const findCaregivers = async (req, res, next) => {
     
     // Build where clause based on filters
     const whereClause = {
-      isActive: true, // Only show active users
+      isActive: true,
+      discoverable: true,
     };
     
     // Search by name or postal code

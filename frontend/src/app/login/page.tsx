@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import GoogleSignInLink, { googleSignInEnabled } from "@/components/GoogleSignInLink";
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -226,6 +227,10 @@ export default function LoginPage() {
               <span className="text-sm text-gray-500">{t('login.or')}</span>
               <div className="flex-1 h-px bg-gray-200" />
             </div>
+
+            {googleSignInEnabled && (
+              <div className="mb-5 text-center"><GoogleSignInLink /></div>
+            )}
 
             {/* Register Link */}
             <div className="text-center">
