@@ -352,6 +352,12 @@
     "sensitiveDataText": "Selon leur contenu, les informations relatives aux besoins d'accompagnement peuvent permettre de tirer des conclusions sur l'état de santé d'une personne. L'application ne dispose actuellement d'aucun mécanisme distinct permettant de recueillir et documenter un consentement explicite au traitement de données de santé. Les utilisateurs ne doivent donc saisir aucun diagnostic, détail de traitement médicamenteux ou autre renseignement médical dans les champs de profil ou de texte libre tant qu'un processus approprié de consentement explicite n'a pas été mis en œuvre.",
     "authentication": "9. Connexion, vérification de l'e-mail et protection du mot de passe",
     "authenticationText": "Pour la connexion et la protection des accès, nous traitons l'adresse e-mail, la valeur du mot de passe hachée avec bcrypt, les heures de connexion, le statut du compte et un jeton d'accès JWT à durée limitée. Des codes à usage unique de courte durée et leur date d'expiration sont enregistrés pour vérifier l'adresse e-mail et réinitialiser le mot de passe. Le mot de passe en clair n'est pas conservé. Le jeton d'accès est stocké dans le LocalStorage du navigateur et transmis dans l'en-tête Authorization lors des requêtes API. La base juridique est l'article 6, paragraphe 1, point b) du RGPD, complétée par le point f) pour la journalisation de sécurité.",
+    "googleSignIn": "Se connecter avec Google",
+    "googleSignInText": "Lorsque vous choisissez « Continuer avec Google », nous vous redirigeons vers Google. Après votre connexion, Google nous transmet un identifiant unique de compte, votre adresse e-mail vérifiée et, s’ils sont disponibles, vos prénom et nom. Nous utilisons ces données pour créer votre compte MyHelper ou vous connecter à nouveau. L’identifiant Google reste associé à votre compte MyHelper à cette fin. MyHelper ne demande ni votre mot de passe Google ni l’accès à vos e-mails. Google traite la connexion conformément à sa propre politique de confidentialité. Vous pouvez également vous inscrire sur MyHelper par e-mail.",
+    "googlePrivacyLink": "Politique de confidentialité de Google",
+    "googleTransfersText": "Pour les personnes résidant habituellement dans l’Espace économique européen ou en Suisse, Google indique que Google Ireland Limited est le responsable du traitement pour ses services. Google peut également traiter des données en dehors de l’Espace économique européen et décrit les garanties dans ses informations sur les transferts de données.",
+    "googleTransfersLink": "Informations de Google sur les transferts de données",
+    "googleCookiesAndStorageText": "Votre session MyHelper utilise un JWT dans le LocalStorage. Lorsque vous vous connectez avec Google, MyHelper utilise aussi des cookies de courte durée. Ils protègent la connexion et relient la réponse de Google à votre demande. Chaque cookie expire au plus tard dix minutes après sa création. Des cookies strictement nécessaires peuvent être utilisés lorsqu'ils sont indispensables à la transmission, à la sécurité ou à une fonction expressément demandée. L'accès aux informations sur le terminal est régi par l'article 25 TDDDG. Le stockage strictement nécessaire repose sur l'article 25, paragraphe 2 TDDDG ; le traitement ultérieur de données personnelles repose, selon la finalité, sur l'article 6, paragraphe 1, point b) ou f) du RGPD. Les technologies d'analyse et de marketing ne sont activées qu'après consentement conformément à l'article 25, paragraphe 1 TDDDG et à l'article 6, paragraphe 1, point a) du RGPD.",
     "profiles": "10. Profils et fonctions de mise en relation",
     "profilesText": "Les données de profil servent à rendre visibles les accompagnatrices et accompagnateurs du quotidien ainsi que les personnes recherchant une aide, et à permettre les contacts au sein de la plateforme. Selon le rôle, les informations de profil autorisées, la photo, les compétences, les besoins d'accompagnement, les disponibilités, l'expérience, les avis et les informations de statut peuvent être affichés aux groupes d'utilisateurs inscrits concernés par la mise en relation. Les données de sécurité et d'accès qui ne sont pas nécessaires à cette finalité ne sont pas publiées. La base juridique est l'article 6, paragraphe 1, point b) du RGPD.",
     "communication": "11. Messages, assistance et notifications",
@@ -416,6 +422,7 @@
     "serviceDescriptionText": "MyHelper.me exploite une plateforme numérique de mise en relation et d'organisation de services d'aide au quotidien. Les personnes inscrites recherchant une aide et les accompagnatrices et accompagnateurs du quotidien exerçant à leur compte peuvent créer et trouver des profils, échanger des messages, traiter des demandes de mise en relation et publier des avis. MyHelper.me ne fournit pas lui-même les services d'aide convenus entre les utilisateurs et ne devient pas partie à ces accords individuels de prestation.",
     "registration": "§ 4 Inscription",
     "registrationText": "Un compte est créé en tant que personne recherchant une aide ou en tant qu'accompagnatrice ou accompagnateur du quotidien afin d'utiliser les fonctions protégées de la plateforme. L'inscription comprend des données de profil propres au rôle et une vérification de l'adresse e-mail. Les utilisateurs sont responsables de l'exactitude et de l'actualisation de leurs informations. L'application affiche des liens vers les conditions générales et la politique de confidentialité pendant l'inscription ; elle n'enregistre actuellement aucune acceptation distincte d'une version déterminée de ces conditions générales.",
+    "accountNoticesText": "Nous utilisons l’adresse e-mail enregistrée pour les messages relatifs au compte, notamment à la connexion ou à la sécurité. Si des informations nécessaires à la publication de votre profil à votre demande sont manquantes, nous pouvons vous en informer par e-mail.",
     "subscription": "§ 5 Abonnement annuel et Stripe",
     "subscriptionText": "Un abonnement annuel est techniquement prévu pour accéder aux fonctions payantes de la plateforme. L'application crée une session Stripe Checkout en mode abonnement et active le statut d'abonnement après confirmation par Stripe d'une session Checkout payée. L'abonnement est géré via le portail client Stripe. Lorsqu'une fin à l'échéance de la période y est enregistrée, l'accès technique reste actif jusqu'à la date de fin enregistrée. Les présentes conditions générales ne fixent aucun prix qui n'a pas été confirmé par la configuration de production.",
     "liability": "§ 6 Responsabilité",
@@ -1164,5 +1171,52 @@
     "success": "Merci pour votre avis !",
     "error": "Échec de l'envoi. Veuillez réessayer.",
     "emptyError": "Veuillez entrer un message."
+  },
+  "google": {
+    "continue": "Continuer avec Google",
+    "emailAlternative": "Ou inscrivez-vous par e-mail",
+    "title": "Se connecter avec Google",
+    "createTitle": "Créer un compte",
+    "loading": "Un instant …",
+    "later": "Vous pouvez compléter votre profil plus tard. Il n’apparaît pas dans la recherche au départ.",
+    "accountEmail": "Lorsque vous vous connectez avec Google, nous utilisons votre adresse e-mail vérifiée pour votre compte MyHelper.",
+    "chooseRole": "Que souhaitez-vous faire ?",
+    "acceptTerms": "J’accepte les conditions générales.",
+    "next": "Continuer",
+    "create": "Créer mon compte",
+    "emailLogin": "Se connecter par e-mail",
+    "retry": "La connexion a échoué. Veuillez réessayer.",
+    "email": "Google n’a pas pu vérifier cette adresse e-mail. Essayez une autre adresse Google ou inscrivez-vous par e-mail.",
+    "existing": "Veuillez utiliser votre méthode de connexion habituelle pour ce compte.",
+    "details": "Veuillez choisir un rôle et compléter les informations requises."
+  },
+  "landing": {
+    "title": "Trouvez ou proposez de l’aide au quotidien",
+    "intro": "Un coup de main pour les courses, les promenades ou les rendez-vous. Trouvez de l’aide pour vous ou un proche, ou proposez votre aide.",
+    "register": "Inscrivez-vous gratuitement",
+    "seek": "Je cherche de l’aide",
+    "offer": "Je propose mon aide",
+    "login": "Connexion",
+    "video": "MyHelper.me en 15 secondes",
+    "how": "Comment ça marche",
+    "steps": {
+      "profile": {
+        "title": "Créez un profil",
+        "description": "Créez un compte gratuit et confirmez votre adresse e-mail."
+      },
+      "find": {
+        "title": "Trouvez des personnes près de chez vous",
+        "description": "Découvrez qui propose de l’aide au quotidien ou cherche du soutien."
+      },
+      "contact": {
+        "title": "Contactez-les directement",
+        "description": "Échangez des messages pour préciser l’aide souhaitée et convenir d’un moment."
+      }
+    },
+    "note": "MyHelper.me met en relation les personnes qui cherchent et celles qui proposent de l’aide au quotidien.",
+    "faq": "Questions fréquentes",
+    "imprint": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions générales"
   }
 }

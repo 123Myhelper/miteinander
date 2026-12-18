@@ -14,11 +14,29 @@ interface User {
   subscriptionEndsAt?: string | null;
 }
 
+export interface GoogleDetails {
+  role?: 'care_giver' | 'care_recipient';
+  terms?: boolean;
+  firstName?: string;
+  lastName?: string;
+}
+
+interface LoginResult {
+  success: boolean;
+  error?: string;
+  role?: string;
+  code?: string;
+  data?: { email?: string };
+  subscriptionRequired?: boolean;
+  registrationCompleted?: boolean;
+}
+
 interface AuthContextType {
   user: User | null;
   token: string | null;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: string; role?: string; code?: string; data?: { email?: string }; subscriptionRequired?: boolean }>;
+  login: (email: string, password: string) => Promise<LoginResult>;
+  completeGoogleLogin: (details: GoogleDetails) => Promise<LoginResult>;
   logout: () => void;
   isAuthenticated: boolean;
   updateProfileImage: (imageUrl: string | null) => void;
@@ -56,20 +74,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => window.clearTimeout(timeoutId);
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const signIn = async (url: string, body: object): Promise<LoginResult> => {
     try {
-      const response = await fetch(`${API_URL}/auth/login`, {
+      const response = await fetch(url, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify(body),
       });
 
       const data = await response.json();
 
       if (data.success) {
-        const { token: newToken, user: userData, role, subscriptionStatus, subscriptionEndsAt, subscriptionRequired } = data.data;
+        const { token: newToken, user: userData, role, subscriptionStatus, subscriptionEndsAt, subscriptionRequired, registrationCompleted } = data.data;
         const userWithRole = { ...userData, role, subscriptionStatus, subscriptionEndsAt };
         
         localStorage.setItem('token', newToken);
@@ -78,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setToken(newToken);
         setUser(userWithRole);
         
-        return { success: true, role, subscriptionRequired: !!subscriptionRequired };
+        return { success: true, role, subscriptionRequired: !!subscriptionRequired, registrationCompleted };
       } else {
         return { success: false, error: data.error?.message || 'Login failed', code: data.error?.code, data: data.error?.data };
       }
@@ -87,6 +105,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { success: false, error: 'Network error. Please try again.' };
     }
   };
+
+  const login = (email: string, password: string) => signIn(`${API_URL}/auth/login`, { email, password });
+  const completeGoogleLogin = (details: GoogleDetails) => signIn('/api/auth/google/complete', details);
 
   const logout = () => {
     localStorage.removeItem('token');
@@ -148,6 +169,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         token,
         isLoading,
         login,
+        completeGoogleLogin,
         logout,
         isAuthenticated: !!user && !!token,
         updateProfileImage,

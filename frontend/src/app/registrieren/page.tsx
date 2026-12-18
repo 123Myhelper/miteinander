@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
+import { Suspense, useState, useEffect, useRef } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslation } from '@/context/LanguageContext';
 import { useAuth } from '@/context/AuthContext';
@@ -47,12 +47,41 @@ interface FormData {
   occupation: string;
 }
 
+type RegistrationRole = 'care_giver' | 'care_recipient';
+
+function RegistrationLoading() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-amber-50 via-white to-orange-50">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500" />
+    </div>
+  );
+}
+
 export default function RegisterPage() {
+  return (
+    <Suspense fallback={<RegistrationLoading />}>
+      <RegistrationEntry />
+    </Suspense>
+  );
+}
+
+function RegistrationEntry() {
+  const roles = useSearchParams().getAll('rolle');
+  let initialRole: RegistrationRole | null = null;
+  if (roles.length === 1) {
+    if (roles[0] === 'suchen') initialRole = 'care_recipient';
+    if (roles[0] === 'anbieten') initialRole = 'care_giver';
+  }
+
+  return <RegistrationForm key={initialRole ?? 'choose'} initialRole={initialRole} />;
+}
+
+function RegistrationForm({ initialRole }: { initialRole: RegistrationRole | null }) {
   const { t } = useTranslation();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const router = useRouter();
-  const [currentStep, setCurrentStep] = useState(0);
-  const [selectedRole, setSelectedRole] = useState<'care_giver' | 'care_recipient' | null>(null);
+  const [currentStep, setCurrentStep] = useState(initialRole ? 1 : 0);
+  const [selectedRole, setSelectedRole] = useState<RegistrationRole | null>(initialRole);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const registrationInProgress = useRef(false);
@@ -114,25 +143,11 @@ export default function RegisterPage() {
 
   const STEP_LABELS = selectedRole === 'care_recipient' ? CARE_RECIPIENT_STEP_LABELS : CARE_GIVER_STEP_LABELS;
 
-  // Show loading while checking auth
-  if (authLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-amber-50 via-white to-orange-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500" />
-      </div>
-    );
+  if (authLoading || isAuthenticated) {
+    return <RegistrationLoading />;
   }
 
-  // Don't render if authenticated (will redirect)
-  if (isAuthenticated) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-amber-50 via-white to-orange-50">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-amber-500" />
-      </div>
-    );
-  }
-
-  const handleRoleSelect = (role: 'care_giver' | 'care_recipient') => {
+  const handleRoleSelect = (role: RegistrationRole) => {
     setSelectedRole(role);
   };
 

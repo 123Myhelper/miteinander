@@ -36,6 +36,7 @@ const getCaregiverProfile = async (req, res, next) => {
       where: {
         id: caregiverId,
         isActive: true,
+        discoverable: true,
       },
       attributes: [
         'id',
@@ -104,7 +105,7 @@ const getFilterOptions = async (req, res, next) => {
     // Get distinct countries from caregivers
     const countries = await CareGiver.findAll({
       attributes: [[models.sequelize.fn('DISTINCT', models.sequelize.col('country')), 'country']],
-      where: { isActive: true, country: { [Op.ne]: null } },
+      where: { isActive: true, discoverable: true, country: { [Op.ne]: null } },
       raw: true,
     });
     

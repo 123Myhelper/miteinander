@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const authController = require('../controllers/authController');
+const google = require('../controllers/authGoogle');
 const { authenticate } = require('../middlewares/auth');
 
 // Public routes
@@ -11,6 +12,11 @@ router.post('/login', authController.login);
 router.post('/forgot-password', authController.forgotPassword);
 router.post('/reset-password', authController.resetPassword);
 router.get('/care-needs', authController.getCareNeeds);
+
+router.get('/google/start', google.allowGoogle, google.googleStart);
+router.get('/google/callback', google.allowGoogle, google.googleCallback);
+router.get('/google/session', google.allowGoogle, google.googleSession);
+router.post('/google/complete', google.allowGoogle, google.googleComplete);
 
 // Protected routes
 router.get('/profile', authenticate, authController.getProfile);

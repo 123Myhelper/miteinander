@@ -352,6 +352,12 @@
     "sensitiveDataText": "Angaben zu Unterstützungsbedarfen können je nach Inhalt Rückschlüsse auf gesundheitliche Verhältnisse zulassen. Die Anwendung verfügt derzeit noch nicht über einen gesonderten Mechanismus, mit dem eine ausdrückliche Einwilligung für die Verarbeitung von Gesundheitsdaten eingeholt und dokumentiert wird. Nutzerinnen und Nutzer sollen daher keine Diagnosen, Medikationsangaben oder sonstigen medizinischen Informationen in Profil- oder Freitextfelder eintragen, solange kein geeigneter ausdrücklicher Einwilligungsprozess umgesetzt ist.",
     "authentication": "9. Login, E-Mail-Verifizierung und Passwortschutz",
     "authenticationText": "Für Anmeldung und Zugriffsschutz verarbeiten wir E-Mail-Adresse, den mit bcrypt gehashten Passwortwert, Anmeldezeitpunkte, Kontostatus und ein zeitlich begrenztes JWT-Zugriffstoken. Zur Bestätigung der E-Mail-Adresse und zum Zurücksetzen des Passworts werden kurzzeitig gültige Einmalcodes und deren Ablaufzeit gespeichert. Das Klartextpasswort wird nicht gespeichert. Das Zugriffstoken wird im Browser in LocalStorage gespeichert und bei API-Aufrufen im Authorization-Header übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO; Sicherheitsprotokollierung erfolgt ergänzend nach Art. 6 Abs. 1 lit. f DSGVO.",
+    "googleSignIn": "Mit Google anmelden",
+    "googleSignInText": "Wenn Sie „Mit Google fortfahren“ wählen, leiten wir Sie zu Google weiter. Nach Ihrer Anmeldung erhalten wir von Google eine eindeutige Kontokennung, Ihre bestätigte E-Mail-Adresse und, sofern verfügbar, Ihren Vor- und Nachnamen. Wir verwenden diese Angaben, um Ihr MyHelper-Konto zu erstellen oder Sie bei Ihrer Rückkehr anzumelden. Die Google-Kennung bleibt dazu mit Ihrem MyHelper-Konto verknüpft. MyHelper fragt weder Ihr Google-Passwort noch den Zugriff auf Ihre E-Mails ab. Google verarbeitet die Anmeldung nach seiner eigenen Datenschutzerklärung. Sie können sich bei MyHelper auch per E-Mail registrieren.",
+    "googlePrivacyLink": "Datenschutzerklärung von Google",
+    "googleTransfersText": "Für Nutzerinnen und Nutzer mit gewöhnlichem Aufenthalt im Europäischen Wirtschaftsraum oder in der Schweiz nennt Google Ireland Limited als Verantwortliche für seine Dienste. Google kann Daten auch außerhalb des Europäischen Wirtschaftsraums verarbeiten und beschreibt die Schutzmechanismen in seinen Informationen zur Datenübermittlung.",
+    "googleTransfersLink": "Informationen von Google zur Datenübermittlung",
+    "googleCookiesAndStorageText": "Ihre MyHelper-Sitzung verwendet ein JWT im LocalStorage. Wenn Sie sich mit Google anmelden, setzt MyHelper zusätzlich kurzlebige Cookies ein. Sie schützen den Anmeldevorgang und verbinden die Antwort von Google mit Ihrer Anmeldung. Jedes dieser Cookies läuft spätestens zehn Minuten nach dem Setzen ab. Technisch notwendige Cookies können eingesetzt werden, soweit sie für Übertragung, Sicherheit oder eine ausdrücklich gewünschte Funktion erforderlich sind. Der Zugriff auf Endgeräteinformationen richtet sich nach § 25 TDDDG. Unbedingt erforderliche Speicherungen beruhen auf § 25 Abs. 2 TDDDG; eine anschließende Verarbeitung personenbezogener Daten erfolgt je nach Zweck auf Art. 6 Abs. 1 lit. b oder f DSGVO. Analyse- und Marketingtechnologien werden nur nach Einwilligung gemäß § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO aktiviert.",
     "profiles": "10. Profile und Vermittlungsfunktionen",
     "profilesText": "Profildaten werden genutzt, um passende Alltagsbegleiterinnen und Alltagsbegleiter sowie hilfesuchende Personen auffindbar zu machen und Kontakte innerhalb der Plattform zu ermöglichen. Je nach Rolle können freigegebene Profilangaben, Profilbild, Fähigkeiten, Unterstützungsbedarfe, Verfügbarkeit, Erfahrung, Bewertungen und Statusinformationen anderen angemeldeten, für die Vermittlung vorgesehenen Nutzergruppen angezeigt werden. Nicht für die Vermittlung erforderliche Sicherheits- und Zugangsdaten werden nicht veröffentlicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.",
     "communication": "11. Nachrichten, Support und Benachrichtigungen",
@@ -416,6 +422,7 @@
     "serviceDescriptionText": "MyHelper.me betreibt eine digitale Plattform zur Vermittlung und Organisation von Unterstützungsleistungen im Alltag. Registrierte hilfesuchende Personen und selbstständig tätige Alltagsbegleiterinnen und Alltagsbegleiter können Profile erstellen und finden, Nachrichten austauschen, Vermittlungsanfragen bearbeiten und Bewertungen abgeben. MyHelper.me erbringt die zwischen Nutzerinnen und Nutzern vereinbarten Unterstützungsleistungen nicht selbst und wird nicht Vertragspartner solcher individuellen Leistungsvereinbarungen.",
     "registration": "§ 4 Registrierung",
     "registrationText": "Für die Nutzung der geschützten Plattformfunktionen wird ein Konto als hilfesuchende Person oder als Alltagsbegleiterin bzw. Alltagsbegleiter angelegt. Die Registrierung umfasst die Eingabe rollenbezogener Profildaten und eine E-Mail-Verifizierung. Nutzerinnen und Nutzer sind für richtige und aktuelle Angaben verantwortlich. Die Anwendung zeigt bei der Registrierung Links zu den AGB und zur Datenschutzerklärung an; eine gesonderte technische Erfassung der Zustimmung zu einer bestimmten AGB-Fassung findet derzeit nicht statt.",
+    "accountNoticesText": "Wir nutzen die hinterlegte E-Mail-Adresse für Mitteilungen zum Konto, etwa zur Anmeldung oder zur Sicherheit. Fehlen Angaben, die für die gewünschte Veröffentlichung Ihres Profils erforderlich sind, können wir Sie per E-Mail darauf hinweisen.",
     "subscription": "§ 5 Jahresabonnement und Stripe",
     "subscriptionText": "Für den Zugriff auf kostenpflichtige Plattformfunktionen ist technisch ein Jahresabonnement vorgesehen. Die Anwendung erstellt hierfür eine Stripe-Checkout-Sitzung im Abonnementmodus und aktiviert den Abonnementstatus, nachdem Stripe eine bezahlte Checkout-Sitzung bestätigt. Die Verwaltung des Abonnements erfolgt über das Stripe-Kundenportal. Wird dort eine Beendigung zum Periodenende hinterlegt, bleibt der technische Zugang bis zum gespeicherten Endzeitpunkt aktiv. Ein nicht durch die Produktionskonfiguration bestätigter Preis wird in diesen AGB nicht festgelegt.",
     "liability": "§ 6 Haftung",
@@ -1164,5 +1171,52 @@
     "success": "Vielen Dank für Ihr Feedback!",
     "error": "Feedback konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
     "emptyError": "Bitte geben Sie eine Nachricht ein."
+  },
+  "google": {
+    "continue": "Mit Google fortfahren",
+    "emailAlternative": "Oder mit E-Mail registrieren",
+    "title": "Mit Google anmelden",
+    "createTitle": "Konto erstellen",
+    "loading": "Einen Moment bitte …",
+    "later": "Du kannst dein Profil später vervollständigen. Es erscheint zunächst nicht in der Suche.",
+    "accountEmail": "Bei der Google-Anmeldung übernehmen wir deine bestätigte E-Mail-Adresse für dein MyHelper-Konto.",
+    "chooseRole": "Was möchtest du tun?",
+    "acceptTerms": "Ich akzeptiere die AGB.",
+    "next": "Weiter",
+    "create": "Konto erstellen",
+    "emailLogin": "Mit E-Mail anmelden",
+    "retry": "Die Anmeldung konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+    "email": "Google konnte diese E-Mail-Adresse nicht bestätigen. Nutze eine andere Google-Adresse oder registriere dich mit E-Mail.",
+    "existing": "Nutze bitte die bisherige Anmeldemethode für dieses Konto.",
+    "details": "Bitte wähle eine Rolle und vervollständige die Angaben."
+  },
+  "landing": {
+    "title": "Alltagshilfe finden oder anbieten",
+    "intro": "Unterstützung beim Einkaufen, bei Spaziergängen oder bei Terminen. Finden Sie Hilfe für sich oder Ihre Angehörigen oder bieten Sie Ihre Hilfe an.",
+    "register": "Jetzt kostenlos registrieren",
+    "seek": "Ich suche Alltagshilfe",
+    "offer": "Ich biete Alltagshilfe an",
+    "login": "Anmelden",
+    "video": "MyHelper.me in 15 Sekunden",
+    "how": "So funktioniert’s",
+    "steps": {
+      "profile": {
+        "title": "Profil erstellen",
+        "description": "Legen Sie kostenlos ein Konto an und bestätigen Sie Ihre E-Mail-Adresse."
+      },
+      "find": {
+        "title": "Menschen in Ihrer Nähe finden",
+        "description": "Sehen Sie, wer Alltagshilfe anbietet oder Unterstützung sucht."
+      },
+      "contact": {
+        "title": "Direkt Kontakt aufnehmen",
+        "description": "Schreiben Sie sich und besprechen Sie, welche Hilfe gebraucht wird und wann sie passt."
+      }
+    },
+    "note": "MyHelper.me vermittelt Kontakte zur Unterstützung im Alltag.",
+    "faq": "Häufige Fragen",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB"
   }
 }

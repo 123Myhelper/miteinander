@@ -104,6 +104,11 @@ module.exports = (DataTypes) => ({
       allowNull: true,
       field: 'profile_image_url',
     },
+    discoverable: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: true,
+      allowNull: false,
+    },
     isActive: {
       type: DataTypes.BOOLEAN,
       defaultValue: true,

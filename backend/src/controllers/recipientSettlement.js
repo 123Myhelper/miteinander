@@ -36,9 +36,9 @@ const settleWithCaregiver = async (req, res, next) => {
     // Find the caregiver
     let caregiver;
     if (caregiverId) {
-      caregiver = await CareGiver.findOne({ where: { id: caregiverId, isActive: true } });
+      caregiver = await CareGiver.findOne({ where: { id: caregiverId, isActive: true, discoverable: true } });
     } else {
-      caregiver = await CareGiver.findOne({ where: { email: caregiverEmail, isActive: true } });
+      caregiver = await CareGiver.findOne({ where: { email: caregiverEmail, isActive: true, discoverable: true } });
     }
     
     if (!caregiver) {
